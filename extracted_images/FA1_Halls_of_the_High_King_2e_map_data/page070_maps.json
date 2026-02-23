@@ -1,0 +1,455 @@
+{
+  "page": 70,
+  "maps": [
+    {
+      "name": "The House of the Black Hand",
+      "type": "building_interior",
+      "scale": "1 square = 10'",
+      "rooms": [
+        {
+          "id": 1,
+          "name": "Entry Hall",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 2,
+          "name": "Forehammer barracks (rough barracks and pit toilets)",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 3,
+          "name": "Armory",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 4,
+          "name": "Second-tier Forehammers (sleeping, dressing and weapon polishing area ground)",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 5,
+          "name": "Meeting room",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 6,
+          "name": "Store",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 7,
+          "name": "Second-tier planning area for Forehammer group missions",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 8,
+          "name": "Common room (recreation, beer hall, meals, breakfast, and social activity)",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 9,
+          "name": "Cimmerian private dormitories",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 10,
+          "name": "Senior herald dormitories",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 11,
+          "name": "Leadership dormitories",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 12,
+          "name": "Rogue meeting group planning",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 13,
+          "name": "Main chambers attack or large groups, land message cabin, moor or redeploy and storehouse areas",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 14,
+          "name": "Storage room",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 15,
+          "name": "Top leadership planning and group boss storage",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 16,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 17,
+          "name": "",
+          "description": "",
+          "features": []
+        }
+      ],
+      "connections": [
+        {
+          "from": 1,
+          "to": 2,
+          "type": "door"
+        },
+        {
+          "from": 1,
+          "to": 3,
+          "type": "door"
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "type": "door"
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "type": "door"
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "type": "door"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "type": "door"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "type": "door"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "type": "door"
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "type": "door"
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "type": "door"
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "type": "door"
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "type": "door"
+        },
+        {
+          "from": 13,
+          "to": 14,
+          "type": "door"
+        },
+        {
+          "from": 14,
+          "to": 15,
+          "type": "door"
+        },
+        {
+          "from": 15,
+          "to": 16,
+          "type": "door"
+        },
+        {
+          "from": 16,
+          "to": 17,
+          "type": "door"
+        }
+      ],
+      "notes": "To Merchant Point (crossroads)"
+    },
+    {
+      "name": "The Mermaid Sword",
+      "type": "ship_plan",
+      "scale": "1 square = 5'",
+      "rooms": [
+        {
+          "id": 1,
+          "name": "Rigging and mermaid looking forward",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 2,
+          "name": "Lookout",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 3,
+          "name": "Crows nest and lookout cabins",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 4,
+          "name": "Main sail",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 5,
+          "name": "Forward hatches",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 6,
+          "name": "Steersmen cabin",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 7,
+          "name": "Rigging and looking backward cabins",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 8,
+          "name": "Captain's deck retreat (berth)",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 9,
+          "name": "Port gangway for docking (loading and unloading)",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 10,
+          "name": "Starboard gangway",
+          "description": "",
+          "features": []
+        }
+      ],
+      "connections": [],
+      "notes": ""
+    },
+    {
+      "name": "Partial Interior map of Caer Callidyrr",
+      "type": "building_interior",
+      "scale": "1 square = 10'",
+      "rooms": [
+        {
+          "id": 1,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 2,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 3,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 11,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 12,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 13,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 14,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 15,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 16,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 17,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 18,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 19,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 20,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 21,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 22,
+          "name": "",
+          "description": "",
+          "features": []
+        }
+      ],
+      "connections": [],
+      "notes": "Contains extensive legend text describing various features and NPCs in Callidyrr"
+    },
+    {
+      "name": "Darkhorn Castle: The Undertomb",
+      "type": "dungeon_floor_plan",
+      "scale": "1 square = 10'",
+      "rooms": [
+        {
+          "id": 1,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 2,
+          "name": "",
+          "description": "",
+          "features": []
+        }
+      ],
+      "connections": [
+        {
+          "from": 1,
+          "to": 2,
+          "type": "corridor"
+        }
+      ],
+      "notes": "Stone tomb from twin Columns of Cymrych (of Drainage, or Siege, surrounded Bone, Light), Rogue Chambers across the ruin, Narrowing goes on about Positive Light, Columns to statue-print base of layout"
+    },
+    {
+      "name": "The Cellars of Darkhorn Castle",
+      "type": "dungeon_floor_plan",
+      "scale": "1 square = 10'",
+      "rooms": [
+        {
+          "id": 1,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 2,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 3,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 4,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 5,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 6,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 10,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 11,
+          "name": "",
+          "description": "",
+          "features": []
+        },
+        {
+          "id": 12,
+          "name": "",
+          "description": "",
+          "features": []
+        }
+      ],
+      "connections": [],
+      "notes": "To Surface (Staircase)"
+    }
+  ]
+}

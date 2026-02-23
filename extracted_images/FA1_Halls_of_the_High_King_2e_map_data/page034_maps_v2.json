@@ -1,0 +1,70 @@
+{
+  "page": 32,
+  "maps": [
+    {
+      "name": "The Isle of Amarune",
+      "type": "regional",
+      "scale": "Not specified",
+      "rooms": [
+        {
+          "id": 1,
+          "name": "Merrow Pond (Tower; 'Back Door' of House of the Black Hand)",
+          "description": "A ruined tower stands at the bottom of a pond in a magically-maintained air bubble created by The Risen Cult. Functions as the hidden back way out of the temple. The surface of the pond is eighty feet above the base of the tower. The top of the tower is only twenty feet from the surface. Contains secret passage with guardian and treasure. Home to three freshwater merrow. The pond is almost a quarter mile in length with muddy, tree-littered bottom."
+        },
+        {
+          "id": 2,
+          "name": "Ruins",
+          "description": "Ruins on the island"
+        },
+        {
+          "id": 3,
+          "name": "Orcs w/Hidden Coracles",
+          "description": "Area where orcs are located with hidden coracles"
+        },
+        {
+          "id": 4,
+          "name": "Rolling Meadowland",
+          "description": "Rolling meadowland terrain on the island"
+        },
+        {
+          "id": 5,
+          "name": "Wild Woodlands",
+          "description": "Wild woodland area (use Forest Encounter Table)"
+        },
+        {
+          "id": 6,
+          "name": "Beach",
+          "description": "Beach area on the island"
+        },
+        {
+          "id": 7,
+          "name": "Fallen Stone Bridge",
+          "description": "A fallen stone bridge"
+        }
+      ],
+      "connections": [
+        {
+          "from": 1,
+          "to": "temple",
+          "type": "secret_door",
+          "notes": "Secret passage from tower leads to House of the Black Hand temple via oubliette trap and guardian-guarded passage"
+        }
+      ],
+      "symbols": [
+        {
+          "description": "Anchorage symbol (anchor)",
+          "location": "various points around the coastline"
+        },
+        {
+          "description": "Wrecked boat symbol",
+          "location": "near coastline"
+        },
+        {
+          "description": "Trail markings",
+          "location": "connecting various areas of the island"
+        }
+      ],
+      "notes": "The temple lies beneath the wooded surface of the tiny, rocky isle of Amarune, off the coast of eastern Gnarhelm, near the mouth of Crystalskull Fjord. Island is northeast of Highrock and southeast from Sunderstaad. Contains hidden entrance to House of the Black Hand temple complex."
+    }
+  ]
+}

@@ -1,0 +1,455 @@
+{
+  "pdfName": "FA1_Halls_of_the_High_King_2e",
+  "totalPages": 71,
+  "counts": {
+    "map": 6,
+    "art": 1,
+    "text": 61,
+    "cover": 3,
+    "blank": 0
+  },
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "description": "Cover of Advanced Dungeons & Dragons 2nd Edition adventure module 'Halls of the High King' featuring fantasy artwork of warriors in a throne room.",
+      "mapNames": []
+    },
+    {
+      "page": 2,
+      "type": "map",
+      "description": "Regional map of Cantrev Aithe and vicinity showing geographical features, settlements, and includes a forest encounter table.",
+      "mapNames": [
+        "Cantrev Aithe and Vicinity"
+      ]
+    },
+    {
+      "page": 3,
+      "type": "cover",
+      "description": "Table of contents page for the AD&D 2nd Edition Forgotten Realms adventure module 'Halls of The High King' by Ed Greenwood.",
+      "mapNames": []
+    },
+    {
+      "page": 4,
+      "type": "text",
+      "description": "Introduction page for an AD&D adventure module describing the Moonshae Isles setting and providing before play instructions for the DM.",
+      "mapNames": []
+    },
+    {
+      "page": 5,
+      "type": "text",
+      "description": "Adventure text describing the beginning of Chapter 1 with character descriptions and mission details for a D&D adventure involving transporting swords.",
+      "mapNames": []
+    },
+    {
+      "page": 6,
+      "type": "text",
+      "description": "Adventure module text page containing character descriptions and encounter details for Chapter 1, including stats for Flamsterd and a 'Visitor by Night' encounter.",
+      "mapNames": []
+    },
+    {
+      "page": 7,
+      "type": "text",
+      "description": "Adventure module text page describing the Mermaid Sword ship with character illustrations and game statistics.",
+      "mapNames": []
+    },
+    {
+      "page": 8,
+      "type": "text",
+      "description": "Adventure module text describing NPCs, voyage details, and encounter information for Chapter 1.",
+      "mapNames": []
+    },
+    {
+      "page": 9,
+      "type": "text",
+      "description": "Adventure module text describing Chapter 1 with story narrative, NPC descriptions, and combat statistics for encounters involving The Ghost Ship and pirates.",
+      "mapNames": []
+    },
+    {
+      "page": 10,
+      "type": "text",
+      "description": "Chapter 1 adventure text describing encounters with pirates, a witch, and various combat scenarios with stat blocks and treasure descriptions.",
+      "mapNames": []
+    },
+    {
+      "page": 11,
+      "type": "text",
+      "description": "Chapter 1 adventure text with character statistics and story details, accompanied by a black and white illustration of a creature on a ship deck.",
+      "mapNames": []
+    },
+    {
+      "page": 12,
+      "type": "text",
+      "description": "Chapter 2 of an adventure module containing detailed text descriptions of locations and encounters in Aithelar, including the beach, harbor, and ambush scenarios.",
+      "mapNames": []
+    },
+    {
+      "page": 13,
+      "type": "text",
+      "description": "Chapter 2 text describing encounters and NPCs in Aithe including thugs, cultists, and tactical combat information.",
+      "mapNames": []
+    },
+    {
+      "page": 14,
+      "type": "text",
+      "description": "Adventure module text page describing Chapter 9 with story content about flagons, audience with Lord Cauldyth, and various plot developments in Aithe.",
+      "mapNames": []
+    },
+    {
+      "page": 15,
+      "type": "text",
+      "description": "Text page describing NPCs and locations in Chapter 9: Danger In Aithe, including character stats and adventure details.",
+      "mapNames": []
+    },
+    {
+      "page": 16,
+      "type": "text",
+      "description": "Chapter 9 text page describing rumors, local tales, and encounters around Aithe including details about the Shadow Hunt, Lost Harp of Belshareen, and various NPCs.",
+      "mapNames": []
+    },
+    {
+      "page": 17,
+      "type": "text",
+      "description": "Adventure module text page with character illustrations describing encounters, NPCs, and adventure hooks in the Wild Wood area.",
+      "mapNames": []
+    },
+    {
+      "page": 18,
+      "type": "text",
+      "description": "Text page describing wilderness encounters, NPCs, and locations for Chapter 2: Danger In Aithe",
+      "mapNames": []
+    },
+    {
+      "page": 19,
+      "type": "text",
+      "description": "Adventure text describing encounters and traps in Chapter 9: Danger In Aithe, including details about dopplegangers, mimics, and various environmental hazards.",
+      "mapNames": []
+    },
+    {
+      "page": 20,
+      "type": "text",
+      "description": "Chapter 2 adventure text describing encounters, traps, and NPCs in a grove location with detailed tactical information.",
+      "mapNames": []
+    },
+    {
+      "page": 21,
+      "type": "text",
+      "description": "Adventure text describing locations, encounters, and plot elements for Chapter 3 including Dultann village, Darkhorn Castle, and bandit encounters.",
+      "mapNames": []
+    },
+    {
+      "page": 22,
+      "type": "text",
+      "description": "Adventure module page describing Chapter 3 dungeon rooms with detailed descriptions of cellars, chambers, and encounters, accompanied by a castle illustration.",
+      "mapNames": []
+    },
+    {
+      "page": 23,
+      "type": "text",
+      "description": "Adventure module text describing Chapter 3 encounters including bandits, traps, combat statistics, and story elements for 'Against The Dark Druid'.",
+      "mapNames": []
+    },
+    {
+      "page": 24,
+      "type": "text",
+      "description": "Text page describing magical items including a torc of power and details about a cult strike back encounter.",
+      "mapNames": []
+    },
+    {
+      "page": 25,
+      "type": "text",
+      "description": "Chapter 3 adventure text describing encounters with NPCs, grove guardians, and the Dark Druid finale.",
+      "mapNames": []
+    },
+    {
+      "page": 26,
+      "type": "map",
+      "description": "Shows The Great Grove tactical map with hexagonal grid featuring marsh, trees, stone arches, and trilithon structures along with accompanying adventure text.",
+      "mapNames": [
+        "The Great Grove"
+      ]
+    },
+    {
+      "page": 27,
+      "type": "text",
+      "description": "Adventure module text describing encounters at a hilltop location and the gates of Caer Callidyrr, including combat statistics and tactical information.",
+      "mapNames": []
+    },
+    {
+      "page": 28,
+      "type": "text",
+      "description": "Text page describing Chapter 4: The Halls of the High King with combat encounters, NPCs, and adventure details.",
+      "mapNames": []
+    },
+    {
+      "page": 29,
+      "type": "text",
+      "description": "Text page describing Chapter 5: The House of the Black Hand with detailed room descriptions, monster stats, and encounter information.",
+      "mapNames": []
+    },
+    {
+      "page": 30,
+      "type": "text",
+      "description": "Text page describing the armory location with a decorative chapter header illustration showing skeletal figures.",
+      "mapNames": []
+    },
+    {
+      "page": 31,
+      "type": "text",
+      "description": "Adventure module text describing Chapter 5: The House of the Black Hand with detailed room descriptions for pantry, kitchen, dungeon, and guest chambers including monster stats and treasure details.",
+      "mapNames": []
+    },
+    {
+      "page": 32,
+      "type": "text",
+      "description": "Text page describing rooms in Chapter 5 including Meeting Room, Crypt, and Audience Chamber with detailed descriptions of contents and encounters.",
+      "mapNames": []
+    },
+    {
+      "page": 33,
+      "type": "text",
+      "description": "Text page describing Chapter 5 'The House of the Black Hand' with detailed room descriptions, creature statistics, and encounter information for a temple dungeon.",
+      "mapNames": []
+    },
+    {
+      "page": 34,
+      "type": "map",
+      "description": "A detailed map of the Isle of Amarune showing various locations including Merrow Pond, ruins, and terrain features with accompanying descriptive text.",
+      "mapNames": [
+        "The Isle of Amarune"
+      ]
+    },
+    {
+      "page": 35,
+      "type": "text",
+      "description": "Text page describing Chapter 5: The House of the Black Hand with detailed room descriptions and monster statistics for an AD&D adventure module.",
+      "mapNames": []
+    },
+    {
+      "page": 36,
+      "type": "text",
+      "description": "Text page describing Chapter 5 locations including Temple Vault, Gate Chamber, and creature descriptions with stats and treasure details.",
+      "mapNames": []
+    },
+    {
+      "page": 37,
+      "type": "art",
+      "description": "Chapter title page featuring a black and white illustration of a figure lying on a stone slab or altar under an archway with a decorative symbol above.",
+      "mapNames": []
+    },
+    {
+      "page": 38,
+      "type": "text",
+      "description": "Adventure module text describing Chapter 5 locations including The House of the Black Hand, The High Holy Place, and Holy Approach Corridor with detailed room descriptions and NPC statistics.",
+      "mapNames": []
+    },
+    {
+      "page": 39,
+      "type": "text",
+      "description": "Adventure module appendix page describing harping by firelight customs and wayfire traditions in the Moonshaes, with accompanying illustration of travelers around a campfire.",
+      "mapNames": []
+    },
+    {
+      "page": 40,
+      "type": "text",
+      "description": "Adventure module appendix page describing the Risen Cult of Bane including cult membership, garb, leadership, and organizational details.",
+      "mapNames": []
+    },
+    {
+      "page": 41,
+      "type": "text",
+      "description": "Appendix page describing the Risen Cult of Bane with character descriptions, cult etiquette, magic rules, and a small character illustration.",
+      "mapNames": []
+    },
+    {
+      "page": 42,
+      "type": "text",
+      "description": "Text page describing the Risen Cult of Bane including cult beliefs, rituals, and stat block for Xvim the Godson.",
+      "mapNames": []
+    },
+    {
+      "page": 43,
+      "type": "text",
+      "description": "Monster stat block page for Bonebat creature from AD&D 2nd Edition with game statistics, description, and small skeletal bat illustrations.",
+      "mapNames": []
+    },
+    {
+      "page": 44,
+      "type": "text",
+      "description": "Monster stat block and description for Helmed Horror from a D&D supplement or adventure module.",
+      "mapNames": []
+    },
+    {
+      "page": 45,
+      "type": "text",
+      "description": "Monster stat block and description page for the Nishruu creature from AD&D 2nd Edition.",
+      "mapNames": []
+    },
+    {
+      "page": 46,
+      "type": "text",
+      "description": "Monster stat block and description page for a Nyth creature from AD&D 2nd Edition with accompanying illustration.",
+      "mapNames": []
+    },
+    {
+      "page": 47,
+      "type": "text",
+      "description": "Monster stat block and description for Peltast and Greater Peltast creatures with combat statistics, abilities, and behavioral information.",
+      "mapNames": []
+    },
+    {
+      "page": 48,
+      "type": "text",
+      "description": "A monster stat block page for a creature called 'Shee' with detailed game statistics, combat information, and descriptive text about this undead banshee-like creature.",
+      "mapNames": []
+    },
+    {
+      "page": 49,
+      "type": "text",
+      "description": "Monster stat block and description for Weredragon creature with detailed statistics table and lore text",
+      "mapNames": []
+    },
+    {
+      "page": 50,
+      "type": "text",
+      "description": "Appendix page describing new magic items including Black Hand gloves and Blast Scepter with detailed rules and statistics.",
+      "mapNames": []
+    },
+    {
+      "page": 51,
+      "type": "text",
+      "description": "A page containing descriptions of new magic items including Handharp, Holy Hand of Bane, Mace of Darkness, and The Scimitar of Souls with their game statistics and abilities.",
+      "mapNames": []
+    },
+    {
+      "page": 52,
+      "type": "text",
+      "description": "A page describing necromantic magic items including the Seat of Bane, Vestments of Power, and other dark magical equipment with detailed game statistics and descriptions.",
+      "mapNames": []
+    },
+    {
+      "page": 53,
+      "type": "text",
+      "description": "Appendix page containing new wizard spells with detailed spell descriptions, components, and game mechanics.",
+      "mapNames": []
+    },
+    {
+      "page": 54,
+      "type": "text",
+      "description": "Page containing spell descriptions and rules for new priest spells including The Doom of Bane and Mystic Lash.",
+      "mapNames": []
+    },
+    {
+      "page": 55,
+      "type": "text",
+      "description": "Appendix page containing new spell descriptions with accompanying artwork illustration of a robed figure casting magic near water",
+      "mapNames": []
+    },
+    {
+      "page": 56,
+      "type": "text",
+      "description": "Appendix page containing spell descriptions and game rules for new spells including Stone Walk and Death Symbol.",
+      "mapNames": []
+    },
+    {
+      "page": 57,
+      "type": "text",
+      "description": "Campaign adventure appendix page containing adventure hooks, plot threads, and guidelines for running long-term adventures in the Moonshaes setting.",
+      "mapNames": []
+    },
+    {
+      "page": 58,
+      "type": "text",
+      "description": "Campaign adventuring appendix page containing text about employment opportunities, honest jobs, stealing, and hunting grounds in the Moonshaes setting.",
+      "mapNames": []
+    },
+    {
+      "page": 59,
+      "type": "text",
+      "description": "Rules text describing sacred groves and moonwells, including grove properties and minor grove powers.",
+      "mapNames": []
+    },
+    {
+      "page": 60,
+      "type": "text",
+      "description": "Rules text describing sacred groves and moonwells with their magical properties and effects.",
+      "mapNames": []
+    },
+    {
+      "page": 61,
+      "type": "text",
+      "description": "Game rules text describing sacred groves and moonwells with their magical properties and powers.",
+      "mapNames": []
+    },
+    {
+      "page": 62,
+      "type": "text",
+      "description": "An appendix page about Sacred Groves and Moonwells with rules text and a small illustration of a druid in a forest setting.",
+      "mapNames": []
+    },
+    {
+      "page": 63,
+      "type": "text",
+      "description": "Appendix page describing Moonwell Powers with detailed rules text for various magical effects and abilities.",
+      "mapNames": []
+    },
+    {
+      "page": 64,
+      "type": "text",
+      "description": "A text page titled 'Appendix 8: Current Moonshae Rumors' containing five numbered rumors that can be used as side-adventures or plot hooks.",
+      "mapNames": []
+    },
+    {
+      "page": 65,
+      "type": "text",
+      "description": "Appendix page containing current Moonshae rumors with numbered entries describing various adventures and plot hooks.",
+      "mapNames": []
+    },
+    {
+      "page": 66,
+      "type": "text",
+      "description": "Appendix page containing rumors and adventure hooks for the Moonshaes campaign setting, including details about various NPCs and plot threads.",
+      "mapNames": []
+    },
+    {
+      "page": 67,
+      "type": "map",
+      "description": "Town map of Aithelar showing streets, buildings, and key locations with an aquatic encounter table below.",
+      "mapNames": [
+        "Aithelar"
+      ]
+    },
+    {
+      "page": 68,
+      "type": "text",
+      "description": "A combined monster statistics table listing various creatures with their AC, HD, AT, THAC0, damage, MV, and source information for AD&D gameplay reference.",
+      "mapNames": []
+    },
+    {
+      "page": 69,
+      "type": "map",
+      "description": "Regional map showing various islands and landmasses around the Sea of Moonshae with locations like Gwynneth, Alaron, and other named territories.",
+      "mapNames": [
+        "Moonshae Isles Regional Map"
+      ]
+    },
+    {
+      "page": 70,
+      "type": "map",
+      "description": "A page containing four different dungeon and location maps including The House of the Black Hand, The Mermaid Sword ship layout, partial interior map of Caer Callidyrr, Darkhorn Castle: The Undertomb, and The Cellars of Darkhorn Castle.",
+      "mapNames": [
+        "The House of the Black Hand",
+        "The Mermaid Sword",
+        "Partial Interior map of Caer Callidyrr",
+        "Darkhorn Castle: The Undertomb",
+        "The Cellars of Darkhorn Castle"
+      ]
+    },
+    {
+      "page": 71,
+      "type": "cover",
+      "description": "Back cover of the AD&D 2nd Edition Forgotten Realms adventure module 'Halls of the High King' by Ed Greenwood, featuring product description and publishing information.",
+      "mapNames": []
+    }
+  ]
+}

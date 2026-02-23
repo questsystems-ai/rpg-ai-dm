@@ -1,0 +1,741 @@
+{
+  "page": 70,
+  "maps": [
+    {
+      "name": "The House of the Black Hand",
+      "type": "building_interior",
+      "scale": "1 square = 10 feet",
+      "rooms": [
+        {
+          "id": 1,
+          "name": "Entry Hall",
+          "description": "Entry hall with stairs",
+          "features": []
+        },
+        {
+          "id": 2,
+          "name": "Guard Post",
+          "description": "Guard post area",
+          "features": []
+        },
+        {
+          "id": 3,
+          "name": "Meeting Room",
+          "description": "Meeting room area",
+          "features": []
+        },
+        {
+          "id": 4,
+          "name": "Storage",
+          "description": "Storage area",
+          "features": []
+        },
+        {
+          "id": 5,
+          "name": "Kitchen",
+          "description": "Kitchen area",
+          "features": []
+        },
+        {
+          "id": 6,
+          "name": "Common Room",
+          "description": "Common room",
+          "features": []
+        },
+        {
+          "id": 7,
+          "name": "Private Quarters",
+          "description": "Private quarters",
+          "features": []
+        },
+        {
+          "id": 8,
+          "name": "Upper Room",
+          "description": "Upper room",
+          "features": []
+        },
+        {
+          "id": 9,
+          "name": "Tower Room",
+          "description": "Tower room",
+          "features": []
+        },
+        {
+          "id": 10,
+          "name": "Main Hall",
+          "description": "Main hall with benches",
+          "features": [
+            "long tables",
+            "benches"
+          ]
+        },
+        {
+          "id": 11,
+          "name": "Side Chamber",
+          "description": "Side chamber",
+          "features": []
+        },
+        {
+          "id": 12,
+          "name": "Corridor",
+          "description": "Connecting corridor",
+          "features": []
+        },
+        {
+          "id": 13,
+          "name": "Stairs Area",
+          "description": "Stairs area",
+          "features": []
+        },
+        {
+          "id": 14,
+          "name": "Lower Room",
+          "description": "Lower room",
+          "features": []
+        },
+        {
+          "id": 15,
+          "name": "Side Room",
+          "description": "Side room",
+          "features": []
+        },
+        {
+          "id": 16,
+          "name": "Cellar",
+          "description": "Cellar area",
+          "features": []
+        },
+        {
+          "id": 17,
+          "name": "Large Chamber",
+          "description": "Large chamber",
+          "features": []
+        }
+      ],
+      "connections": [
+        {
+          "from": 1,
+          "to": 12,
+          "type": "corridor",
+          "notes": ""
+        },
+        {
+          "from": 12,
+          "to": 10,
+          "type": "corridor",
+          "notes": ""
+        },
+        {
+          "from": 12,
+          "to": 2,
+          "type": "corridor",
+          "notes": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 2,
+          "to": 8,
+          "type": "stairs_up",
+          "notes": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 3,
+          "to": 9,
+          "type": "stairs_up",
+          "notes": ""
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 10,
+          "to": 5,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "type": "corridor",
+          "notes": ""
+        },
+        {
+          "from": 13,
+          "to": 14,
+          "type": "stairs_down",
+          "notes": ""
+        },
+        {
+          "from": 14,
+          "to": 17,
+          "type": "corridor",
+          "notes": ""
+        },
+        {
+          "from": 15,
+          "to": 16,
+          "type": "door",
+          "notes": ""
+        }
+      ],
+      "symbols": [
+        {
+          "description": "Stairs up to tower",
+          "location": "from room 3"
+        },
+        {
+          "description": "Stairs down to cellar",
+          "location": "from room 13"
+        }
+      ],
+      "notes": "Multi-level building with tower and cellar access"
+    },
+    {
+      "name": "The Mermaid Sword",
+      "type": "ship_plan",
+      "scale": "1 square = 5 feet",
+      "rooms": [
+        {
+          "id": 1,
+          "name": "Main Deck",
+          "description": "Main deck area",
+          "features": [
+            "masts",
+            "rigging"
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Fore Deck",
+          "description": "Forward deck",
+          "features": []
+        },
+        {
+          "id": 3,
+          "name": "Aft Deck",
+          "description": "Rear deck",
+          "features": []
+        },
+        {
+          "id": 4,
+          "name": "Hold",
+          "description": "Cargo hold",
+          "features": []
+        },
+        {
+          "id": 5,
+          "name": "Captain's Cabin",
+          "description": "Captain's quarters",
+          "features": []
+        },
+        {
+          "id": 6,
+          "name": "Crew Quarters",
+          "description": "Crew sleeping area",
+          "features": []
+        }
+      ],
+      "connections": [
+        {
+          "from": 2,
+          "to": 1,
+          "type": "open",
+          "notes": ""
+        },
+        {
+          "from": 1,
+          "to": 3,
+          "type": "open",
+          "notes": ""
+        },
+        {
+          "from": 1,
+          "to": 4,
+          "type": "hatch",
+          "notes": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 4,
+          "to": 6,
+          "type": "door",
+          "notes": ""
+        }
+      ],
+      "symbols": [
+        {
+          "description": "Ship's masts",
+          "location": "on main deck"
+        }
+      ],
+      "notes": "Ship layout with upper and lower decks"
+    },
+    {
+      "name": "Partial Interior map of Caer Callidyrr",
+      "type": "building_interior",
+      "scale": "1 square = 10 feet",
+      "rooms": [
+        {
+          "id": 1,
+          "name": "Great Hall",
+          "description": "Great hall of the castle",
+          "features": []
+        },
+        {
+          "id": 2,
+          "name": "Throne Room",
+          "description": "Royal throne room",
+          "features": []
+        },
+        {
+          "id": 3,
+          "name": "Antechamber",
+          "description": "Waiting chamber",
+          "features": []
+        },
+        {
+          "id": 4,
+          "name": "Guard Room",
+          "description": "Guards' quarters",
+          "features": []
+        },
+        {
+          "id": 5,
+          "name": "Corridor",
+          "description": "Main corridor",
+          "features": []
+        },
+        {
+          "id": 6,
+          "name": "Side Chamber",
+          "description": "Side chamber",
+          "features": []
+        },
+        {
+          "id": 7,
+          "name": "Storage",
+          "description": "Storage room",
+          "features": []
+        },
+        {
+          "id": 8,
+          "name": "Tower Base",
+          "description": "Base of tower",
+          "features": []
+        },
+        {
+          "id": 9,
+          "name": "Kitchen",
+          "description": "Castle kitchen",
+          "features": []
+        },
+        {
+          "id": 10,
+          "name": "Servants' Hall",
+          "description": "Servants' area",
+          "features": []
+        },
+        {
+          "id": 11,
+          "name": "Pantry",
+          "description": "Food storage",
+          "features": []
+        },
+        {
+          "id": 12,
+          "name": "Cellar Entrance",
+          "description": "Entrance to cellars",
+          "features": []
+        },
+        {
+          "id": 13,
+          "name": "Armory",
+          "description": "Weapons storage",
+          "features": []
+        },
+        {
+          "id": 14,
+          "name": "Barracks",
+          "description": "Soldiers' quarters",
+          "features": []
+        },
+        {
+          "id": 15,
+          "name": "Courtyard Access",
+          "description": "Access to courtyard",
+          "features": []
+        },
+        {
+          "id": 16,
+          "name": "Upper Hall",
+          "description": "Upper level hall",
+          "features": []
+        },
+        {
+          "id": 17,
+          "name": "Chapel",
+          "description": "Castle chapel",
+          "features": []
+        },
+        {
+          "id": 18,
+          "name": "Library",
+          "description": "Castle library",
+          "features": []
+        },
+        {
+          "id": 19,
+          "name": "Private Chambers",
+          "description": "Royal private rooms",
+          "features": []
+        },
+        {
+          "id": 20,
+          "name": "Stairs",
+          "description": "Stairwell",
+          "features": []
+        },
+        {
+          "id": 21,
+          "name": "Balcony",
+          "description": "Overlooking balcony",
+          "features": []
+        },
+        {
+          "id": 22,
+          "name": "Gallery",
+          "description": "Long gallery",
+          "features": []
+        }
+      ],
+      "connections": [
+        {
+          "from": 1,
+          "to": 2,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 3,
+          "to": 5,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 5,
+          "to": 4,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 5,
+          "to": 7,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 8,
+          "to": 5,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 12,
+          "to": 10,
+          "type": "stairs_down",
+          "notes": ""
+        },
+        {
+          "from": 13,
+          "to": 14,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 14,
+          "to": 15,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 20,
+          "to": 16,
+          "type": "stairs_up",
+          "notes": ""
+        },
+        {
+          "from": 16,
+          "to": 17,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 16,
+          "to": 18,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 16,
+          "to": 19,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 21,
+          "to": 22,
+          "type": "open",
+          "notes": ""
+        }
+      ],
+      "symbols": [
+        {
+          "description": "Stairs to upper levels",
+          "location": "room 20"
+        },
+        {
+          "description": "Stairs to cellars",
+          "location": "room 12"
+        }
+      ],
+      "notes": "Partial map of royal castle showing main areas"
+    },
+    {
+      "name": "Darkhorn Castle: The Undertomb",
+      "type": "dungeon_floor_plan",
+      "scale": "1 square = 10 feet",
+      "rooms": [
+        {
+          "id": 1,
+          "name": "Entry Chamber",
+          "description": "Entrance to the undertomb",
+          "features": []
+        },
+        {
+          "id": 2,
+          "name": "Tomb Corridor",
+          "description": "Long corridor with burial chambers",
+          "features": [
+            "burial niches"
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Guardian Chamber",
+          "description": "Chamber for tomb guardians",
+          "features": []
+        }
+      ],
+      "connections": [
+        {
+          "from": 1,
+          "to": 2,
+          "type": "corridor",
+          "notes": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "type": "door",
+          "notes": ""
+        }
+      ],
+      "symbols": [
+        {
+          "description": "Burial niches along walls",
+          "location": "corridor 2"
+        }
+      ],
+      "notes": "Underground tomb beneath castle"
+    },
+    {
+      "name": "The Cellars of Darkhorn Castle",
+      "type": "dungeon_floor_plan",
+      "scale": "1 square = 10 feet",
+      "rooms": [
+        {
+          "id": 1,
+          "name": "Main Cellar",
+          "description": "Large cellar chamber",
+          "features": []
+        },
+        {
+          "id": 2,
+          "name": "Storage Room",
+          "description": "Storage chamber",
+          "features": []
+        },
+        {
+          "id": 3,
+          "name": "Wine Cellar",
+          "description": "Wine storage area",
+          "features": []
+        },
+        {
+          "id": 4,
+          "name": "Secret Chamber",
+          "description": "Hidden chamber",
+          "features": []
+        },
+        {
+          "id": 5,
+          "name": "Guard Post",
+          "description": "Cellar guard station",
+          "features": []
+        },
+        {
+          "id": 6,
+          "name": "Stairs Up",
+          "description": "Stairs to castle above",
+          "features": []
+        },
+        {
+          "id": 7,
+          "name": "Connecting Passage",
+          "description": "Passage to other areas",
+          "features": []
+        },
+        {
+          "id": 8,
+          "name": "Prison Cell",
+          "description": "Small holding cell",
+          "features": []
+        },
+        {
+          "id": 9,
+          "name": "Guard Room",
+          "description": "Guards' chamber",
+          "features": []
+        },
+        {
+          "id": 10,
+          "name": "Torture Chamber",
+          "description": "Interrogation room",
+          "features": []
+        }
+      ],
+      "connections": [
+        {
+          "from": 6,
+          "to": 1,
+          "type": "stairs_down",
+          "notes": "from castle above"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 1,
+          "to": 3,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 1,
+          "to": 5,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "type": "secret_door",
+          "notes": ""
+        },
+        {
+          "from": 5,
+          "to": 7,
+          "type": "corridor",
+          "notes": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 9,
+          "to": 8,
+          "type": "door",
+          "notes": ""
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "type": "door",
+          "notes": ""
+        }
+      ],
+      "symbols": [
+        {
+          "description": "Secret door to hidden chamber",
+          "location": "between rooms 3 and 4"
+        },
+        {
+          "description": "Stairs up to castle",
+          "location": "room 6"
+        }
+      ],
+      "notes": "Castle cellars with secret areas and prison facilities"
+    }
+  ]
+}

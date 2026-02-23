@@ -1,0 +1,216 @@
+{
+  "page": 2,
+  "maps": [
+    {
+      "name": "Cantrev Aithe and Vicinity",
+      "type": "regional",
+      "scale": "regional overview map",
+      "rooms": [
+        {
+          "id": 1,
+          "name": "Cantrev Wyndgore",
+          "description": "Northern cantrev region with farms and settlements",
+          "features": [
+            "farms",
+            "scattered settlements"
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Quarry",
+          "description": "Stone quarry in the northern region",
+          "features": [
+            "quarry operations"
+          ]
+        },
+        {
+          "id": 3,
+          "name": "The Wild Wood (Dernall Forest)",
+          "description": "Wooded area part of Dernall Forest where forest encounter table applies",
+          "features": [
+            "dense forest",
+            "encounter area"
+          ]
+        },
+        {
+          "id": 4,
+          "name": "Cantrev Farms",
+          "description": "Central farming region of the cantrev",
+          "features": [
+            "agricultural lands",
+            "farmsteads"
+          ]
+        },
+        {
+          "id": 5,
+          "name": "Aithe",
+          "description": "Main settlement of Cantrev Aithe, destination for sword delivery",
+          "features": [
+            "town center",
+            "Lord Cauldyth's residence"
+          ]
+        },
+        {
+          "id": 6,
+          "name": "Sea of Moonshae",
+          "description": "Coastal waters along the western shore",
+          "features": [
+            "sea approach",
+            "coastal waters"
+          ]
+        },
+        {
+          "id": 7,
+          "name": "Moonfall Ridge",
+          "description": "Cape jutting out into the sea west of Dernall Forest",
+          "features": [
+            "rocky coastline",
+            "ridge formation"
+          ]
+        },
+        {
+          "id": 8,
+          "name": "Aithclair",
+          "description": "Settlement in the eastern region",
+          "features": [
+            "settlement"
+          ]
+        },
+        {
+          "id": 9,
+          "name": "The Lord's Forest",
+          "description": "Forested area in the eastern region",
+          "features": [
+            "managed forest"
+          ]
+        },
+        {
+          "id": 10,
+          "name": "Aithe Keep",
+          "description": "Fortified keep serving the region",
+          "features": [
+            "fortification",
+            "defensive structure"
+          ]
+        },
+        {
+          "id": 11,
+          "name": "Southflow Marsh",
+          "description": "Marshy area in the southern region",
+          "features": [
+            "wetlands",
+            "marsh terrain"
+          ]
+        },
+        {
+          "id": 12,
+          "name": "Southflow Stream",
+          "description": "Stream running through the southern area",
+          "features": [
+            "waterway",
+            "stream"
+          ]
+        },
+        {
+          "id": 13,
+          "name": "The Three Tors",
+          "description": "Three prominent hills in the southern region",
+          "features": [
+            "three hills",
+            "elevated terrain"
+          ]
+        },
+        {
+          "id": 14,
+          "name": "Pirates' Beach",
+          "description": "Beach area known for pirate activity",
+          "features": [
+            "beach",
+            "potential pirate landing"
+          ]
+        }
+      ],
+      "connections": [
+        {
+          "from": 1,
+          "to": 4,
+          "type": "open",
+          "notes": "overland travel between northern and central regions"
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "type": "open",
+          "notes": "road connection to main settlement"
+        },
+        {
+          "from": 5,
+          "to": 8,
+          "type": "open",
+          "notes": "overland route to eastern settlement"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "type": "open",
+          "notes": "adjacent to forest area"
+        },
+        {
+          "from": 5,
+          "to": 10,
+          "type": "open",
+          "notes": "connection to fortified keep"
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "type": "open",
+          "notes": "southern approach to marsh"
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "type": "open",
+          "notes": "stream flows through marsh"
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "type": "open",
+          "notes": "stream near the three hills"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "type": "open",
+          "notes": "coastal waters to ridge"
+        },
+        {
+          "from": 6,
+          "to": 14,
+          "type": "open",
+          "notes": "sea access to beach"
+        }
+      ],
+      "symbols": [
+        {
+          "description": "Compass rose indicating north",
+          "location": "upper left corner"
+        },
+        {
+          "description": "Tree symbols indicating forested areas",
+          "location": "throughout Wild Wood and Lord's Forest"
+        },
+        {
+          "description": "Building symbols for settlements",
+          "location": "at Aithe, Aithclair, and other populated areas"
+        },
+        {
+          "description": "Water representation for sea and streams",
+          "location": "Sea of Moonshae and Southflow Stream"
+        }
+      ],
+      "notes": "Regional overview map with north orientation. Shows Cantrev Aithe on western coast of Alaron, northwest of Doncastle. Includes Forest Encounter Table for Wild Wood encounters with various monsters including wolves, skeletons, brigands, zombies, and magical creatures."
+    }
+  ]
+}

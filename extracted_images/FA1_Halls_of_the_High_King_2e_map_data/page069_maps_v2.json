@@ -1,0 +1,189 @@
+{
+  "page": 69,
+  "maps": [
+    {
+      "name": "Moonshae Isles Regional Map",
+      "type": "regional",
+      "scale": "regional overview",
+      "rooms": [
+        {
+          "id": 1,
+          "name": "Gortland",
+          "description": "Island in the northern Moonshaes",
+          "features": [
+            "mountainous terrain",
+            "northern coastline"
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Korinn Archipelago",
+          "description": "Chain of small islands northeast of main Moonshaes",
+          "features": [
+            "scattered small islands",
+            "eastern waters"
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Oman",
+          "description": "Island in the central Moonshaes",
+          "features": [
+            "central location",
+            "Strait of Oman"
+          ]
+        },
+        {
+          "id": 4,
+          "name": "Alaron",
+          "description": "Large eastern island of the Moonshaes, location of Caer Callidyrr",
+          "features": [
+            "Whiterun Bay",
+            "Strait of Alaron",
+            "forested regions",
+            "mountainous areas"
+          ]
+        },
+        {
+          "id": 5,
+          "name": "Gwynneth",
+          "description": "Large southern island of the Moonshaes",
+          "features": [
+            "extensive forests",
+            "mountainous regions",
+            "southern coastline"
+          ]
+        },
+        {
+          "id": 6,
+          "name": "Moray",
+          "description": "Western island of the Moonshaes",
+          "features": [
+            "western position",
+            "rugged terrain"
+          ]
+        },
+        {
+          "id": 7,
+          "name": "Flamsterd",
+          "description": "Small southern island",
+          "features": [
+            "isolated position",
+            "southern waters"
+          ]
+        },
+        {
+          "id": 8,
+          "name": "Caer Callidyrr",
+          "description": "Capital city and seat of the High King Tristan Kendrick on Alaron",
+          "features": [
+            "royal seat",
+            "major city"
+          ]
+        },
+        {
+          "id": 9,
+          "name": "Sea of Moonshae",
+          "description": "Central body of water between the major islands",
+          "features": [
+            "central waterway",
+            "main shipping route"
+          ]
+        },
+        {
+          "id": 10,
+          "name": "Lysandl",
+          "description": "Southern region or settlement on Gwynneth",
+          "features": [
+            "southern coastal area"
+          ]
+        },
+        {
+          "id": 11,
+          "name": "Kingsbay",
+          "description": "Bay area on southern Gwynneth",
+          "features": [
+            "coastal bay",
+            "southern waters"
+          ]
+        },
+        {
+          "id": 12,
+          "name": "Russell",
+          "description": "Small western island",
+          "features": [
+            "isolated western position"
+          ]
+        },
+        {
+          "id": 13,
+          "name": "Crackdesh Peak",
+          "description": "Mountain peak on western island",
+          "features": [
+            "mountainous elevation",
+            "western landmark"
+          ]
+        }
+      ],
+      "connections": [
+        {
+          "from": 9,
+          "to": 1,
+          "type": "open",
+          "notes": "sea passage north"
+        },
+        {
+          "from": 9,
+          "to": 3,
+          "type": "open",
+          "notes": "sea passage to central island"
+        },
+        {
+          "from": 9,
+          "to": 4,
+          "type": "open",
+          "notes": "sea passage east"
+        },
+        {
+          "from": 9,
+          "to": 5,
+          "type": "open",
+          "notes": "sea passage south"
+        },
+        {
+          "from": 9,
+          "to": 6,
+          "type": "open",
+          "notes": "sea passage west"
+        },
+        {
+          "from": 4,
+          "to": 2,
+          "type": "open",
+          "notes": "Strait of Alaron connection"
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "type": "open",
+          "notes": "Strait of Oman"
+        }
+      ],
+      "symbols": [
+        {
+          "description": "Mountain ranges depicted with brown triangular patterns",
+          "location": "throughout all major islands"
+        },
+        {
+          "description": "Forest areas shown in green dotted pattern",
+          "location": "on Alaron, Gwynneth, and other islands"
+        },
+        {
+          "description": "Coastal features and bays",
+          "location": "around all island perimeters"
+        }
+      ],
+      "notes": "Regional overview of the Moonshae Isles showing major islands, settlements, and geographical features. The Sea of Moonshae is the central body of water connecting all major islands."
+    }
+  ]
+}

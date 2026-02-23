@@ -1,0 +1,71 @@
+{
+  "page": 24,
+  "maps": [
+    {
+      "name": "The Great Grove",
+      "type": "tactical",
+      "scale": "hex grid",
+      "rooms": [
+        {
+          "id": 1,
+          "name": "Moonwell",
+          "description": "Central circular stone formation in the middle of the grove",
+          "features": [
+            "ancient standing stone",
+            "ritual site"
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Firbolg Guardians Position",
+          "description": "Location where firbolg guardians are stationed",
+          "features": [
+            "guardian post"
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Crees Flattened by Firbolgs",
+          "description": "Area where trees have been flattened by the firbolgs",
+          "features": [
+            "flattened trees",
+            "difficult terrain"
+          ]
+        }
+      ],
+      "connections": [
+        {
+          "from": 2,
+          "to": 1,
+          "type": "open",
+          "notes": "guardians can move to defend moonwell"
+        },
+        {
+          "from": 3,
+          "to": 1,
+          "type": "open",
+          "notes": "flattened area provides approach to moonwell"
+        }
+      ],
+      "symbols": [
+        {
+          "description": "Marsh areas (diagonal line pattern)",
+          "location": "scattered throughout the grove"
+        },
+        {
+          "description": "Trees (wavy line symbols)",
+          "location": "throughout the grove perimeter"
+        },
+        {
+          "description": "Arch/stone formations (curved symbols)",
+          "location": "around the central moonwell"
+        },
+        {
+          "description": "Trilithon stones (circle-dot symbols)",
+          "location": "forming ritual circle around moonwell"
+        }
+      ],
+      "notes": "Hex grid tactical map showing The Great Grove with central moonwell surrounded by various terrain features and guardian positions. Legend indicates: Marsh (diagonal lines), Trees (wavy lines), Arch stone (curved symbols), Trilithon stone (circle-dot symbols). Numbered locations: 1. Moonwell, 2. Firbolg guardians, 3. Crees flattened by firbolgs."
+    }
+  ]
+}

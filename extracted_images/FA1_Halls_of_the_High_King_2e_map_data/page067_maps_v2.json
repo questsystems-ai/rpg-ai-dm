@@ -1,0 +1,167 @@
+{
+  "page": 67,
+  "maps": [
+    {
+      "name": "Aithelar",
+      "type": "building_interior",
+      "scale": "Not specified",
+      "rooms": [
+        {
+          "id": 1,
+          "name": "Seaview House",
+          "description": "Rooming house",
+          "features": []
+        },
+        {
+          "id": 2,
+          "name": "Aithe Pool",
+          "description": "Bathing, drinking, watering mounts and stock",
+          "features": []
+        },
+        {
+          "id": 3,
+          "name": "The Silver Boar",
+          "description": "Inn",
+          "features": []
+        },
+        {
+          "id": 4,
+          "name": "Arnuth's Stables",
+          "description": "Stables",
+          "features": []
+        },
+        {
+          "id": 5,
+          "name": "Rynthyl the Armorer",
+          "description": "Armorer shop",
+          "features": []
+        },
+        {
+          "id": 6,
+          "name": "The White Bull",
+          "description": "Tavern, fine dining",
+          "features": []
+        },
+        {
+          "id": 7,
+          "name": "Maerm the Moneychanger",
+          "description": "Lender and banks, too",
+          "features": []
+        },
+        {
+          "id": "A",
+          "name": "Building A",
+          "description": "Large building structure",
+          "features": []
+        },
+        {
+          "id": "B",
+          "name": "Building B",
+          "description": "Building structure",
+          "features": []
+        },
+        {
+          "id": "C",
+          "name": "Building C",
+          "description": "Building structure",
+          "features": []
+        },
+        {
+          "id": "D",
+          "name": "Building D",
+          "description": "Building structure",
+          "features": []
+        },
+        {
+          "id": "E",
+          "name": "Building E",
+          "description": "Building structure",
+          "features": []
+        },
+        {
+          "id": "F",
+          "name": "Building F",
+          "description": "Building structure",
+          "features": []
+        },
+        {
+          "id": "G",
+          "name": "Building G",
+          "description": "Building structure",
+          "features": []
+        },
+        {
+          "id": "H",
+          "name": "Building H",
+          "description": "Building structure",
+          "features": []
+        }
+      ],
+      "connections": [
+        {
+          "from": "A",
+          "to": "Eel Street",
+          "type": "open",
+          "notes": "Building faces street"
+        },
+        {
+          "from": "B",
+          "to": "Finn's Alley",
+          "type": "open",
+          "notes": "Building faces alley"
+        },
+        {
+          "from": "C",
+          "to": "Eel Street",
+          "type": "open",
+          "notes": "Building faces street"
+        },
+        {
+          "from": "D",
+          "to": "High Street",
+          "type": "open",
+          "notes": "Building faces street"
+        },
+        {
+          "from": "E",
+          "to": "Whitefish Alley",
+          "type": "open",
+          "notes": "Building faces alley"
+        },
+        {
+          "from": "F",
+          "to": "Aithe Keep",
+          "type": "open",
+          "notes": "Building within keep complex"
+        },
+        {
+          "from": "G",
+          "to": "Aithe Keep",
+          "type": "open",
+          "notes": "Building within keep complex"
+        },
+        {
+          "from": "H",
+          "to": "Rope End Lane",
+          "type": "open",
+          "notes": "Building faces lane"
+        }
+      ],
+      "symbols": [
+        {
+          "description": "Compass rose indicating north direction",
+          "location": "upper right corner of map"
+        },
+        {
+          "description": "Buildings shown as rectangular structures",
+          "location": "throughout the settlement"
+        },
+        {
+          "description": "Streets and alleys connecting buildings",
+          "location": "between building complexes"
+        }
+      ],
+      "notes": "Settlement map showing the town of Aithelar with labeled streets including Eel Street, High Street, Whitefish Alley, Finn's Alley, and Rope End Lane. Aithe Keep is shown as a separate complex. Map includes numbered locations 1-7 corresponding to key establishments."
+    }
+  ]
+}

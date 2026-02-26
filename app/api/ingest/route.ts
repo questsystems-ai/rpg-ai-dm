@@ -153,6 +153,7 @@ export async function POST(req: Request) {
       // Bucket already exists — update its size limit
       try {
         await supabaseAdmin.storage.updateBucket("assets", {
+          public: false,
           fileSizeLimit: 104857600,
         });
       } catch {

@@ -1,4 +1,4 @@
-import { supabaseAdmin } from "../supabaseAdmin";
+import { supabaseAdmin } from "@/lib/supabaseAdmin";
 
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 const MODEL = process.env.OPENAI_EMBEDDING_MODEL || "text-embedding-3-small";

@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
+import { ALL_ARTISTS, ARTIST_TABS, buildStyleFragment } from "@/lib/artists";
+import { VIBES, SHOT_TYPES, MODEL_INFO, CLASS_GEAR, CLASS_GEAR_DEFAULTS } from "@/lib/forge-data";
 
 // ─── Types ───
 
@@ -246,30 +248,64 @@ function CharacterSheet({
   const [char, setChar] = useState<Character>(initialChar);
   const [tab, setTab] = useState<"stats" | "gear" | "spells" | "bio" | "portrait">("stats");
   const [saving, setSaving] = useState(false);
-  const [promptLoading, setPromptLoading] = useState(false);
   const [editingBackstory, setEditingBackstory] = useState(false);
   const [backstoryDraft, setBackstoryDraft] = useState(char.backstory || "");
-  const [promptDraft, setPromptDraft] = useState(char.portrait_prompt || "");
   const [transmuteTarget, setTransmuteTarget] = useState("");
   const [transmuting, setTransmuting] = useState(false);
   const [transmuteResult, setTransmuteResult] = useState<string | null>(null);
-  const [imageGenerating, setImageGenerating] = useState(false);
-  const [imageError, setImageError] = useState<string | null>(null);
   const [showGallery, setShowGallery] = useState(false);
-  const [galleryImages, setGalleryImages] = useState<{id:string;image_url:string;prompt:string}[]>([]);
+  const [galleryImages, setGalleryImages] = useState<{id:string;image_url:string;prompt:string;reference_key?:string}[]>([]);
   const [galleryLoading, setGalleryLoading] = useState(false);
 
-  async function loadGallery() {
-    setGalleryLoading(true);
-    try {
-      const res = await fetch("/api/portraits");
-      if (res.ok) {
-        const data = await res.json();
-        setGalleryImages((data.portraits || []).filter((p: any) => p.image_url));
-      }
-    } catch {}
-    setGalleryLoading(false);
-  }
+  // Portrait Forge state
+  const [forgeOpen, setForgeOpen] = useState(false);
+  const [forgeModel, setForgeModel] = useState("flux-dev");
+  const [forgeShotType, setForgeShotType] = useState("three-quarter");
+  const [forgeArtists, setForgeArtists] = useState<string[]>([]);
+  const [forgeVibes, setForgeVibes] = useState<string[]>([]);
+  const [forgeGear, setForgeGear] = useState<string[]>(() => CLASS_GEAR_DEFAULTS[initialChar.class] || CLASS_GEAR_DEFAULTS["Fighter"] || []);
+  const [forgeCustom, setForgeCustom] = useState("");
+  const [forgeGender, setForgeGender] = useState(() => {
+    const a = (initialChar.appearance || "").toLowerCase();
+    if (/\bfemale\b|\bwoman\b|\bshe\b/.test(a)) return "Female";
+    if (/\bmale\b|\bman\b|\bhe\b/.test(a)) return "Male";
+    return "Male";
+  });
+  const [forgePrompt, setForgePrompt] = useState("");
+  const [forgeGenerating, setForgeGenerating] = useState(false);
+  const [forgeError, setForgeError] = useState<string | null>(null);
+  const [forgeArtistTab, setForgeArtistTab] = useState("fantasy");
+  const [forgePreview, setForgePreview] = useState<{ url: string; prompt: string } | null>(null);
+
+  // Auto-rebuild prompt when forge inputs change
+  useEffect(() => {
+    if (!forgeOpen) return;
+    const styleFragment = buildStyleFragment(forgeArtists);
+    const vibePrefixes = forgeVibes.map(id => VIBES.find(v => v.id === id)?.prefix ?? "").filter(Boolean).join(" ");
+    const shotDesc = SHOT_TYPES[forgeShotType] ?? SHOT_TYPES["three-quarter"];
+    const g = forgeGender.toLowerCase();
+    const r = char.race;
+    const c = char.class;
+    const name = char.name;
+    const appearance = char.appearance || "";
+
+    let core = `${g} ${r} ${c} named ${name}, character portrait, ${shotDesc}, adventurer`;
+    if (appearance) core += `, ${appearance}`;
+
+    // Gear prompts
+    const gearCategories = CLASS_GEAR[c] || CLASS_GEAR["Fighter"];
+    const allGearItems = gearCategories.flatMap(cat => cat.items);
+    const gearPrompts = forgeGear
+      .map(label => allGearItems.find(item => item.label === label)?.prompt)
+      .filter(Boolean);
+    if (gearPrompts.length > 0) core += `, ${gearPrompts.join(", ")}`;
+
+    if (forgeCustom) core += `, ${forgeCustom}`;
+    core += `, battle-worn, heroic bearing, dramatic lighting`;
+
+    const assembled = [vibePrefixes, core, styleFragment].filter(Boolean).join(" ").replace(/,\s*,/g, ",").trim();
+    setForgePrompt(assembled);
+  }, [forgeOpen, forgeGender, forgeShotType, forgeVibes, forgeArtists, forgeGear, forgeCustom, char.race, char.class, char.name, char.appearance]);
 
   async function saveField(updates: Partial<Character>) {
     setSaving(true);
@@ -288,71 +324,117 @@ function CharacterSheet({
     setSaving(false);
   }
 
-  async function generatePortraitPrompt() {
-    setPromptLoading(true);
-    try {
-      const res = await fetch("/api/image-prompt", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "character_portrait",
-          data: {
-            ...char,
-            cache_key: char.id,
-          },
-        }),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        // Store the SDXL prompt directly — negative prompt is handled separately by the API
-        const fullPrompt = data.prompt;
-        setPromptDraft(fullPrompt);
-        await saveField({ portrait_prompt: fullPrompt });
-      }
-    } catch {}
-    setPromptLoading(false);
+  function buildQuickPrompt(): string {
+    const g = forgeGender.toLowerCase();
+    const r = char.race;
+    const c = char.class;
+    const name = char.name;
+    const appearance = char.appearance || "";
+    const shotDesc = SHOT_TYPES["three-quarter"];
+    const defaults = CLASS_GEAR_DEFAULTS[c] || CLASS_GEAR_DEFAULTS["Fighter"] || [];
+    const gearCategories = CLASS_GEAR[c] || CLASS_GEAR["Fighter"];
+    const allGearItems = gearCategories.flatMap(cat => cat.items);
+    const gearPrompts = defaults
+      .map(label => allGearItems.find(item => item.label === label)?.prompt)
+      .filter(Boolean);
+
+    let core = `${g} ${r} ${c} named ${name}, character portrait, ${shotDesc}, adventurer`;
+    if (appearance) core += `, ${appearance}`;
+    if (gearPrompts.length > 0) core += `, ${gearPrompts.join(", ")}`;
+    core += `, battle-worn, heroic bearing, dramatic lighting`;
+    const style = "fantasy RPG illustration, oil painting, masterwork, highly detailed";
+    return [core, style].join(" ").replace(/,\s*,/g, ",").trim();
   }
 
-  async function generatePortraitImage(forceRegen = false) {
-    if (!promptDraft && !char.portrait_prompt) {
-      setImageError("Generate a prompt first, then generate the image.");
-      return;
-    }
-    setImageGenerating(true);
-    setImageError(null);
+  async function quickGenerate() {
+    setForgeGenerating(true);
+    setForgeError(null);
+    setForgePreview(null);
+    const prompt = buildQuickPrompt();
     try {
-      const rawPrompt = promptDraft || char.portrait_prompt || "";
+      const res = await fetch("/api/playground", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt, model: "flux-dev", width: 832, height: 1216 }),
+      });
+      const data = await res.json();
+      if (data.image_url) {
+        setForgePreview({ url: data.image_url, prompt });
+      } else if (data.error) {
+        setForgeError(data.error);
+      }
+    } catch (e: any) {
+      setForgeError(e.message || "Image generation failed");
+    }
+    setForgeGenerating(false);
+  }
 
-      // The prompt is now a single SDXL-formatted string — send it directly
-      // Negative prompt is handled by the API defaults or Claude's JSON output
-      const res = await fetch("/api/generate-image", {
+  async function generateForgePortrait() {
+    if (!forgePrompt) return;
+    setForgeGenerating(true);
+    setForgeError(null);
+    setForgePreview(null);
+    try {
+      const res = await fetch("/api/playground", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          prompt: rawPrompt.trim(),
-          negative_prompt: "blurry, low quality, deformed, bad anatomy, bad hands, extra fingers, missing fingers, fused fingers, too many fingers, mutated hands, text, watermark, photo, photograph, 3d render, cartoon, anime, modern clothing, signature, worst quality, jpeg artifacts, ugly, duplicate, poorly drawn hands, poorly drawn face, extra limbs, extra arms, extra legs",
-          image_type: "character_portrait",
-          reference_key: char.id,
-          game_system: char.game_system,
-          model: "flux-dev",
-          force_regenerate: forceRegen,
+          prompt: forgePrompt,
+          model: forgeModel,
+          width: 832,
+          height: 1216,
         }),
       });
-
       const data = await res.json();
-
       if (data.image_url) {
-        await saveField({ portrait_url: data.image_url });
-        setChar((prev) => ({ ...prev, portrait_url: data.image_url }));
-      } else if (data.prompt_cached) {
-        setImageError("FAL_KEY not configured. Get your API key at fal.ai/dashboard/keys and add FAL_KEY to .env.local");
+        // Show preview — don't save yet
+        setForgePreview({ url: data.image_url, prompt: forgePrompt });
       } else if (data.error) {
-        setImageError(data.error);
+        setForgeError(data.error);
       }
     } catch (e: any) {
-      setImageError(e.message || "Image generation failed");
+      setForgeError(e.message || "Image generation failed");
     }
-    setImageGenerating(false);
+    setForgeGenerating(false);
+  }
+
+  async function acceptForgePreview() {
+    if (!forgePreview) return;
+    await saveField({ portrait_url: forgePreview.url, portrait_prompt: forgePreview.prompt } as any);
+    setChar((prev) => ({ ...prev, portrait_url: forgePreview.url, portrait_prompt: forgePreview.prompt }));
+    // Persist to image_cache for gallery (timestamped key so multiple portraits per character)
+    try {
+      await fetch("/api/portraits", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          image_url: forgePreview.url,
+          prompt: forgePreview.prompt,
+          reference_key: `${char.id}_forge_${Date.now()}`,
+          game_system: char.game_system,
+        }),
+      });
+    } catch {}
+    setForgePreview(null);
+  }
+
+  function discardForgePreview() {
+    setForgePreview(null);
+  }
+
+  async function loadGallery() {
+    setGalleryLoading(true);
+    try {
+      const res = await fetch("/api/portraits?type=character_portrait");
+      if (res.ok) {
+        const data = await res.json();
+        // Show portraits whose reference_key starts with this character's ID
+        setGalleryImages(
+          (data.portraits || []).filter((p: any) => p.image_url && p.reference_key?.startsWith(char.id))
+        );
+      }
+    } catch {}
+    setGalleryLoading(false);
   }
 
   async function handleTransmute() {
@@ -672,102 +754,216 @@ function CharacterSheet({
 
           {tab === "portrait" && (
             <div className="tab-content">
+              {/* Large Portrait Display */}
               <div className="section">
                 <h3>Character Portrait</h3>
                 <div className="portrait-large-area">
-                  {char.portrait_url ? (
+                  {forgePreview ? (
+                    <img src={forgePreview.url} alt="Preview" className="portrait-large" />
+                  ) : char.portrait_url ? (
                     <img src={char.portrait_url} alt={char.name} className="portrait-large" />
                   ) : (
                     <div className="portrait-large-placeholder">
                       <span className="portrait-large-icon">{getClassIcon(char.class)}</span>
-                      <p>Generate a prompt, then generate the image</p>
+                      <p>Hit Quick Generate or open the Forge</p>
                     </div>
                   )}
                 </div>
-                {char.portrait_url && (
-                  <div className="portrait-actions-row" style={{ marginTop: 8, textAlign: "center" }}>
+                {forgePreview ? (
+                  <div className="forge-preview-actions">
+                    <button className="btn-action forge-accept-btn" onClick={acceptForgePreview} disabled={saving}>
+                      {saving ? "Saving…" : "Save Portrait"}
+                    </button>
+                    <button className="btn-secondary forge-discard-btn" onClick={discardForgePreview}>
+                      Discard
+                    </button>
+                  </div>
+                ) : (
+                  <div className="portrait-picker-row">
+                    <button className="btn-secondary" onClick={() => { setShowGallery(true); loadGallery(); }}>
+                      Gallery
+                    </button>
                     <button
-                      className="btn-secondary"
-                      onClick={() => generatePortraitImage(true)}
-                      disabled={imageGenerating || !promptDraft}
+                      className="btn-action"
+                      onClick={quickGenerate}
+                      disabled={forgeGenerating}
                     >
-                      {imageGenerating ? "Regenerating…" : "Regenerate Image"}
+                      {forgeGenerating ? "Generating…" : "Quick Generate"}
+                    </button>
+                    <button
+                      className={`btn-secondary forge-toggle-btn ${forgeOpen ? "forge-open" : ""}`}
+                      onClick={() => setForgeOpen(!forgeOpen)}
+                    >
+                      {forgeOpen ? "Close Forge" : "Open Forge"}
                     </button>
                   </div>
                 )}
-                <div className="portrait-picker-row">
-                  <button className="btn-action" onClick={() => { setShowGallery(true); loadGallery(); }}>
-                    🖼 Pick from Gallery
-                  </button>
-                  <a href="/portraits" className="btn-secondary" style={{ textDecoration: "none", display: "inline-block", textAlign: "center" }}>
-                    🎨 Open Portrait Studio
-                  </a>
-                </div>
-              </div>
-              <div className="section">
-                <h3>Image Generation Prompt</h3>
-                <div className="prompt-actions" style={{ marginBottom: 8 }}>
-                  <button
-                    className="btn-action"
-                    onClick={generatePortraitPrompt}
-                    disabled={promptLoading}
-                  >
-                    {promptLoading ? "Generating…" : char.portrait_prompt ? "Regenerate Prompt" : "1. Generate Prompt"}
-                  </button>
-                  <button
-                    className="btn-action"
-                    onClick={() => generatePortraitImage(false)}
-                    disabled={imageGenerating || (!promptDraft && !char.portrait_prompt)}
-                    style={{ background: promptDraft ? "#3fb950" : undefined, color: promptDraft ? "#fff" : undefined }}
-                  >
-                    {imageGenerating ? "Generating Image…" : "2. Generate Image"}
-                  </button>
-                </div>
-                {imageError && (
-                  <div className="image-error">{imageError}</div>
+                {forgeError && !forgeOpen && (
+                  <div className="image-error" style={{ marginTop: 8 }}>{forgeError}</div>
                 )}
-                <textarea
-                  className="bio-textarea prompt-textarea"
-                  value={promptDraft}
-                  onChange={(e) => setPromptDraft(e.target.value)}
-                  rows={6}
-                  placeholder="AI-generated prompt will appear here. You can edit it before generating."
-                />
-                <div className="prompt-actions">
-                  <button
-                    className="btn-secondary"
-                    disabled={saving || !promptDraft}
-                    onClick={() => saveField({ portrait_prompt: promptDraft })}
-                  >
-                    {saving ? "Saving…" : "Save Prompt"}
-                  </button>
-                  {promptDraft && (
-                    <button
-                      className="btn-secondary"
-                      onClick={() => navigator.clipboard.writeText(promptDraft)}
+              </div>
+
+              {/* Inline Portrait Forge */}
+              {forgeOpen && (
+                <div className="forge-panel">
+                  {/* Locked character info */}
+                  <div className="forge-locked-row">
+                    <span className="forge-locked-pill">{char.race}</span>
+                    <span className="forge-locked-pill">{char.class}</span>
+                    <select
+                      className="forge-gender-select"
+                      value={forgeGender}
+                      onChange={(e) => setForgeGender(e.target.value)}
                     >
-                      Copy to Clipboard
+                      <option value="Female">Female</option>
+                      <option value="Male">Male</option>
+                      <option value="Non-binary">Non-binary</option>
+                      <option value="Androgynous">Androgynous</option>
+                    </select>
+                  </div>
+
+                  {/* Shot Type */}
+                  <div className="forge-field">
+                    <label className="forge-label">Shot Type</label>
+                    <select
+                      className="forge-select"
+                      value={forgeShotType}
+                      onChange={(e) => setForgeShotType(e.target.value)}
+                    >
+                      {Object.entries(SHOT_TYPES).map(([k, v]) => (
+                        <option key={k} value={k}>{k.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase())}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Vibes */}
+                  <div className="forge-field">
+                    <label className="forge-label">Vibes</label>
+                    <div className="forge-pills">
+                      {VIBES.map(v => (
+                        <button
+                          key={v.id}
+                          className={`forge-pill ${forgeVibes.includes(v.id) ? "active" : ""}`}
+                          onClick={() => setForgeVibes(prev =>
+                            prev.includes(v.id) ? prev.filter(x => x !== v.id) : [...prev, v.id]
+                          )}
+                          title={v.description}
+                        >
+                          {v.emoji} {v.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Gear */}
+                  <div className="forge-field">
+                    <label className="forge-label">Gear</label>
+                    {(CLASS_GEAR[char.class] || CLASS_GEAR["Fighter"]).map(cat => (
+                      <div key={cat.category} className="forge-gear-cat">
+                        <span className="forge-gear-cat-label">{cat.category}</span>
+                        <div className="forge-pills">
+                          {cat.items.map(item => (
+                            <button
+                              key={item.label}
+                              className={`forge-pill ${forgeGear.includes(item.label) ? "active" : ""}`}
+                              onClick={() => setForgeGear(prev =>
+                                prev.includes(item.label) ? prev.filter(x => x !== item.label) : [...prev, item.label]
+                              )}
+                            >
+                              {item.label}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Artists */}
+                  <div className="forge-field">
+                    <label className="forge-label">Artist Style</label>
+                    <div className="forge-artist-tabs">
+                      {ARTIST_TABS.map(t => (
+                        <button
+                          key={t.id}
+                          className={`forge-artist-tab ${forgeArtistTab === t.id ? "active" : ""}`}
+                          style={{ "--tab-color": t.color } as React.CSSProperties}
+                          onClick={() => setForgeArtistTab(t.id)}
+                        >
+                          {t.icon} {t.label}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="forge-pills">
+                      {(ARTIST_TABS.find(t => t.id === forgeArtistTab)?.artists || []).map(a => (
+                        <button
+                          key={a.id}
+                          className={`forge-pill ${forgeArtists.includes(a.id) ? "active" : ""}`}
+                          onClick={() => setForgeArtists(prev =>
+                            prev.includes(a.id) ? prev.filter(x => x !== a.id) : [...prev, a.id]
+                          )}
+                          title={a.description}
+                        >
+                          {a.name}
+                        </button>
+                      ))}
+                    </div>
+                    {forgeArtists.length > 0 && (
+                      <div className="forge-artist-selected">
+                        {forgeArtists.map(id => ALL_ARTISTS.find(a => a.id === id)?.name).filter(Boolean).join(" + ")}
+                        <button className="forge-clear-btn" onClick={() => setForgeArtists([])}>clear</button>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Custom text */}
+                  <div className="forge-field">
+                    <label className="forge-label">Customize</label>
+                    <input
+                      type="text"
+                      className="forge-input"
+                      value={forgeCustom}
+                      onChange={(e) => setForgeCustom(e.target.value)}
+                      placeholder="Scars, tattoos, special features…"
+                    />
+                  </div>
+
+                  {/* Prompt Preview */}
+                  <div className="forge-field">
+                    <label className="forge-label">Prompt Preview</label>
+                    <textarea
+                      className="forge-prompt-preview"
+                      value={forgePrompt}
+                      readOnly
+                      rows={4}
+                    />
+                  </div>
+
+                  {/* Model + Generate */}
+                  <div className="forge-generate-row">
+                    <select
+                      className="forge-select"
+                      value={forgeModel}
+                      onChange={(e) => setForgeModel(e.target.value)}
+                    >
+                      {Object.entries(MODEL_INFO).map(([k, v]) => (
+                        <option key={k} value={k}>
+                          {v.label} — {v.cost}{v.note ? ` · ${v.note}` : ""}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      className="btn-action forge-generate-btn"
+                      onClick={generateForgePortrait}
+                      disabled={forgeGenerating || !forgePrompt}
+                    >
+                      {forgeGenerating ? "Generating…" : "Generate"}
                     </button>
+                  </div>
+                  {forgeError && (
+                    <div className="image-error">{forgeError}</div>
                   )}
                 </div>
-                <div className="prompt-hint">
-                  Or paste a portrait URL directly:
-                </div>
-                <div className="url-input-row">
-                  <input
-                    type="text"
-                    placeholder="Paste portrait image URL here…"
-                    className="text-input"
-                    defaultValue={char.portrait_url || ""}
-                    onBlur={(e) => {
-                      const url = e.target.value.trim();
-                      if (url && url !== char.portrait_url) {
-                        saveField({ portrait_url: url });
-                      }
-                    }}
-                  />
-                </div>
-              </div>
+              )}
             </div>
           )}
         </div>
@@ -790,17 +986,17 @@ function CharacterSheet({
             {galleryLoading && <p style={{ padding: 20, color: "#6a7a8a", textAlign: "center" }}>Loading…</p>}
             {!galleryLoading && galleryImages.length === 0 && (
               <div style={{ padding: 30, textAlign: "center", color: "#4a5a6a" }}>
-                <p>No portraits in gallery yet.</p>
-                <a href="/portraits" style={{ color: "#d4a837" }}>Open Portrait Studio to generate some →</a>
+                <p>No portraits generated for {char.name} yet.</p>
+                <p style={{ fontSize: 12, marginTop: 4 }}>Use the Forge to generate some.</p>
               </div>
             )}
             <div className="gallery-picker-grid">
               {galleryImages.map((img) => (
                 <button
                   key={img.id}
-                  className="gallery-picker-item"
+                  className={`gallery-picker-item ${char.portrait_url === img.image_url ? "gallery-current" : ""}`}
                   onClick={async () => {
-                    await saveField({ portrait_url: img.image_url });
+                    await saveField({ portrait_url: img.image_url, portrait_prompt: img.prompt } as any);
                     setChar((prev) => ({ ...prev, portrait_url: img.image_url }));
                     setShowGallery(false);
                   }}
@@ -1799,5 +1995,235 @@ const styles = `
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+
+  /* ── Preview Accept / Discard ── */
+  .forge-preview-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  .forge-accept-btn {
+    background: #3fb950 !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    padding: 8px 24px !important;
+  }
+
+  .forge-discard-btn {
+    border-color: #f85149 !important;
+    color: #f85149 !important;
+  }
+  .forge-discard-btn:hover {
+    background: rgba(248, 81, 73, 0.08) !important;
+  }
+
+  .gallery-current {
+    border-color: #3fb950 !important;
+    box-shadow: 0 0 8px rgba(63, 185, 80, 0.3);
+  }
+
+  /* ── Portrait Forge ── */
+  .forge-toggle-btn.forge-open {
+    border-color: #d4a837 !important;
+    color: #d4a837 !important;
+  }
+
+  .forge-panel {
+    margin-top: 16px;
+    padding: 16px;
+    background: rgba(13, 17, 23, 0.8);
+    border: 1px solid #2a3444;
+    border-radius: 12px;
+  }
+
+  .forge-locked-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .forge-locked-pill {
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: rgba(212, 168, 55, 0.1);
+    border: 1px solid rgba(212, 168, 55, 0.25);
+    color: #d4a837;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .forge-gender-select {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #2a3444;
+    background: #0d1117;
+    color: #e6edf3;
+    font-size: 13px;
+  }
+
+  .forge-field {
+    margin-bottom: 12px;
+  }
+
+  .forge-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #8b949e;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .forge-select {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #2a3444;
+    background: #0d1117;
+    color: #e6edf3;
+    font-size: 13px;
+    width: 100%;
+  }
+
+  .forge-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .forge-pill {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid #2a3444;
+    background: transparent;
+    color: #8b949e;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .forge-pill:hover {
+    border-color: #4a5a6a;
+    color: #e6edf3;
+  }
+
+  .forge-pill.active {
+    background: rgba(212, 168, 55, 0.12);
+    border-color: rgba(212, 168, 55, 0.4);
+    color: #d4a837;
+  }
+
+  .forge-gear-cat {
+    margin-bottom: 6px;
+  }
+
+  .forge-gear-cat-label {
+    font-size: 10px;
+    color: #6a7a8a;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .forge-artist-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .forge-artist-tab {
+    padding: 3px 10px;
+    border-radius: 5px;
+    border: 1px solid #2a3444;
+    background: transparent;
+    color: #6a7a8a;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .forge-artist-tab.active {
+    background: rgba(212, 168, 55, 0.1);
+    border-color: var(--tab-color, #d4a837);
+    color: var(--tab-color, #d4a837);
+  }
+
+  .forge-artist-tab:hover {
+    color: #e6edf3;
+  }
+
+  .forge-artist-selected {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #d4a837;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .forge-clear-btn {
+    background: none;
+    border: none;
+    color: #6a7a8a;
+    font-size: 11px;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  .forge-input {
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid #2a3444;
+    background: #080c10;
+    color: #e6edf3;
+    font-size: 13px;
+  }
+
+  .forge-input:focus {
+    border-color: #d4a837;
+    outline: none;
+  }
+
+  .forge-prompt-preview {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #1c2333;
+    background: rgba(8, 12, 16, 0.6);
+    color: #6a7a8a;
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+    resize: none;
+    line-height: 1.4;
+  }
+
+  .forge-generate-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .forge-generate-row .forge-select {
+    flex: 1;
+  }
+
+  .forge-generate-btn {
+    white-space: nowrap;
+    background: linear-gradient(135deg, #d4a837, #b8922e) !important;
+    color: #0d1117 !important;
+    font-weight: 700 !important;
+    padding: 8px 20px !important;
+  }
+
+  .forge-generate-btn:disabled {
+    opacity: 0.4 !important;
   }
 `;

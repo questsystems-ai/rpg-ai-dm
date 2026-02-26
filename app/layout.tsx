@@ -1,4 +1,5 @@
 import React from "react";
+import SessionProvider from "./components/SessionProvider";
 
 export const metadata = {
   title: "RPG Auto-DM",
@@ -45,8 +46,8 @@ export default function RootLayout({
           <a href="/portraits" style={{ color: "#8b949e", textDecoration: "none" }}>
             Portraits
           </a>
-          <a href="/equipment" style={{ color: "#8b949e", textDecoration: "none" }}>
-            Armory
+          <a href="/compendium" style={{ color: "#8b949e", textDecoration: "none" }}>
+            Compendium
           </a>
           <a href="/playground" style={{ color: "#8b949e", textDecoration: "none" }}>
             Playground
@@ -54,8 +55,14 @@ export default function RootLayout({
           <a href="/play" style={{ color: "#d4a837", textDecoration: "none", fontWeight: 600 }}>
             Play
           </a>
+          <a href="/realm" style={{ color: "#e8a0bf", textDecoration: "none" }}>
+            Realm
+          </a>
+          <a href="/dashboard" style={{ color: "#56d364", textDecoration: "none" }}>
+            Dashboard
+          </a>
         </nav>
-        {children}
+        <SessionProvider>{children}</SessionProvider>
       </body>
     </html>
   );

@@ -30,6 +30,41 @@ export async function GET(req: NextRequest) {
 }
 
 /**
+ * POST /api/portraits — save a forge-generated portrait to image_cache for gallery persistence.
+ * Body: { image_url, prompt, reference_key, game_system? }
+ * Uses a timestamped reference_key suffix so multiple portraits per character are stored.
+ */
+export async function POST(req: NextRequest) {
+  try {
+    const { image_url, prompt, reference_key, game_system = "ad&d-2e" } = await req.json();
+    if (!image_url || !reference_key) {
+      return NextResponse.json({ error: "image_url and reference_key required" }, { status: 400 });
+    }
+
+    const { data, error } = await supabaseAdmin
+      .from("image_cache")
+      .insert({
+        image_type: "character_portrait",
+        reference_key,
+        game_system,
+        prompt: prompt || "",
+        image_url,
+        storage_path: image_url,
+      })
+      .select()
+      .single();
+
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+
+    return NextResponse.json({ saved: true, id: data.id });
+  } catch (err: any) {
+    return NextResponse.json({ error: err.message }, { status: 500 });
+  }
+}
+
+/**
  * DELETE /api/portraits?id=<image_cache_id>
  * Deletes a portrait from cache and storage.
  */

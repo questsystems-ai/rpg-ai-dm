@@ -1,0 +1,4 @@
+# ── Add these lines to your .gitignore ───────────────────────────
+.local-db/
+forge-output/*
+!forge-output/.gitkeep

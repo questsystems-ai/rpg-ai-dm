@@ -312,6 +312,11 @@ function getDimensions(imageType: string, reqW?: number, reqH?: number): { w: nu
     case "monster":            return { w: 1024, h: 1024 };
     case "item":
     case "weapon":             return { w: 1024, h: 1024 };
+    case "armor":              return { w: 1024, h: 1024 };
+    case "gear":               return { w: 1024, h: 1024 };
+    case "magic_item":         return { w: 1024, h: 1024 };
+    case "spell":              return { w: 1216, h: 832 };
+    case "npc":                return { w: 832, h: 1216 };
     case "encounter_scene":    return { w: 1216, h: 832 };
     default: return { w: reqW ?? 1024, h: reqH ?? 1024 };
   }
